@@ -19,5 +19,4 @@
 </tr>
 </table>
 
-
-
+<p align="center"><img src="./rayquaza.svg" width="100%" alt="Rayquaza vuela sobre mi calendario de contribuciones"></p>
