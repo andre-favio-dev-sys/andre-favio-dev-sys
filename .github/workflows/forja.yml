@@ -27,8 +27,8 @@ jobs:
       - name: Tallar la cabecera y los botones
         shell: python
         run: |
-          from pathlib import Path
           from math import tau
+          from pathlib import Path
           import numpy as np
           from PIL import Image, ImageDraw, ImageFont
 
@@ -38,8 +38,8 @@ jobs:
           fuentes = Path("/usr/share/fonts/truetype/dejavu")
 
           def fuente(tamano, serif=False):
-              nombre = "DejaVuSerif-Bold.ttf" if serif else "DejaVuSans.ttf"
-              return ImageFont.truetype(str(fuentes / nombre), tamano)
+              archivo = "DejaVuSerif-Bold.ttf" if serif else "DejaVuSans.ttf"
+              return ImageFont.truetype(str(fuentes / archivo), tamano)
 
           def roca(w, h):
               def ruido(escala):
@@ -50,9 +50,8 @@ jobs:
                   return np.asarray(capa, dtype=float) / 255
 
               relieve = 16*ruido(60) + 6*ruido(13) + 3*ruido(4) + 1.3*ruido(1)
-              base = 25 + 17*ruido(65) + 8*ruido(8)
+              base = 12 + 10*ruido(65) + 5*ruido(8)
 
-              # Los poros hunden la superficie y reciben luz solo por un borde.
               for _ in range(w*h // 24):
                   x, y = rng.integers(w), rng.integers(h)
                   r = min(13, 1 + rng.exponential(2.1))
@@ -66,67 +65,63 @@ jobs:
                   base[y0:y1, x0:x1] -= hueco * 17
 
               dy, dx = np.gradient(relieve)
-              luz = np.clip(base - 5*dx - 8*dy, 7, 100)
-              rgb = np.stack((luz*1.04, luz, luz*.98), axis=-1)
+              luz = np.clip(base - 3.8*dx - 5.5*dy, 3, 65)
+              rgb = np.stack((luz+1, luz*.87, luz*.96+2), axis=-1)
               img = Image.fromarray(np.uint8(rgb))
 
               borde = [
                   (12,1), (w-18,1), (w-2,12), (w-2,h-15),
                   (w-14,h-2), (14,h-2), (1,h-12), (1,12)
               ]
-              mascara = Image.new("L", (w,h))
+              mascara = Image.new("L", (w, h))
               ImageDraw.Draw(mascara).polygon(borde, fill=255)
-              img = Image.composite(img, Image.new("RGB",(w,h),"#0d1117"), mascara)
+              img = Image.composite(img, Image.new("RGB", (w,h), "#0d1117"), mascara)
               dibujo = ImageDraw.Draw(img)
-              dibujo.line(borde+[borde[0]], fill="#171517", width=3)
-              dibujo.line([borde[-1],borde[0],borde[1]], fill="#716960", width=2)
+              dibujo.line(borde+[borde[0]], fill="#150e14", width=3)
+              dibujo.line([borde[-1], borde[0], borde[1]], fill="#4a292d", width=2)
               return img
 
           def grabar(img, xy, texto, tipo, color):
               dibujo = ImageDraw.Draw(img)
               x, y = xy
               dibujo.text(
-                  (x,y+2), texto, font=tipo, anchor="lm", fill="#090909",
+                  (x, y+2), texto, font=tipo, anchor="lm", fill="#090909",
                   stroke_width=2, stroke_fill="#100f10"
               )
               dibujo.text(
-                  (x,y), texto, font=tipo, anchor="lm", fill=color,
+                  (x, y), texto, font=tipo, anchor="lm", fill=color,
                   stroke_width=1, stroke_fill="#211b1a"
               )
 
           w, h = 1000, 152
-          piedra = roca(w,h)
+          piedra = roca(w, h)
           dibujo = ImageDraw.Draw(piedra)
 
-          for x,y in [(18,76), (934,26), (97,150)]:
+          for x, y in [(18,76), (934,26), (97,150)]:
               dibujo.line(
-                  [(x,y),(x+23,y-16),(x+21,y-22),(x+43,y-36)],
+                  [(x,y), (x+23,y-16), (x+21,y-22), (x+43,y-36)],
                   fill="#141415", width=2
               )
 
+          nombre = "Andre Favio Ancco Condori"
           tipo = fuente(49, True)
-          x = 39
-          grabar(piedra, (x,63), "Andre Favio ", tipo, "#eddcc4")
-          grabar(
-              piedra, (x+tipo.getlength("Andre Favio "),63),
-              "Ancco Condori", tipo, "#d98673"
-          )
+          grabar(piedra, (39,63), nombre, tipo, "#ff382c")
           grabar(
               piedra, (42,112), "Desarrollo web full stack   ·   Tecsup Arequipa",
-              fuente(21), "#ded2c5"
+              fuente(21), "#d7c7cb"
           )
 
-          fin_nombre = int(x + tipo.getlength("Andre Favio Ancco Condori"))
+          fin_nombre = int(39 + tipo.getlength(nombre))
           for j in range(3):
               a = fin_nombre - 72 + j*16
               corte = [
-                  (a+18,17+j*2),(a+9,39),(a+10,39),
-                  (a-19,85+j*4),(a-2,53),(a-4,55)
+                  (a+18,17+j*2), (a+9,39), (a+10,39),
+                  (a-19,85+j*4), (a-2,53), (a-4,55)
               ]
               dibujo.polygon([(u+2,v+1) for u,v in corte], fill="#0e0b0d")
-              dibujo.polygon(corte, fill="#ad3a39")
+              dibujo.polygon(corte, fill="#ed160e")
 
-          # La grieta permanece fija mientras las vetas de lava bajan por ella.
+          # La grieta queda fija y las vetas encendidas fluyen hacia abajo.
           yy, xx = np.mgrid[:h,:w]
           eje = np.interp(
               yy, [0,22,33,58,79,94,113,138,152],
@@ -135,7 +130,7 @@ jobs:
           radio = 6 + 2*np.cos(yy/13) + 5*np.exp(-yy/20) + 1.3*np.sin(yy/4)
           distancia = np.abs(xx-eje)
           halo = np.exp(-distancia/14)
-          base = np.asarray(piedra, dtype=float) + halo[:,:,None]*[74,19,2]
+          base = np.asarray(piedra, dtype=float) + halo[:,:,None]*[76,7,3]
           interior = np.clip(radio+0.8-distancia, 0, 1)
           centro = np.clip(1-distancia/radio, 0, 1)
 
@@ -145,9 +140,11 @@ jobs:
               flujo = .5 + .5*np.sin(yy/7 - fase + 1.4*np.sin(yy/24 - fase))
               vetas = .5 + .5*np.sin((xx-eje)*1.5 + np.sin(yy/12-fase) + yy/15-fase)
               brillo = centro*(.35+.65*vetas)*(.58+.42*flujo)
-              fuego = np.stack((187+68*centro, 33+194*brillo, 5+85*brillo**2), axis=-1)
+              fuego = np.stack(
+                  (202+53*centro, 9+109*brillo, 2+23*brillo**2), axis=-1
+              )
               rgb = base*(1-interior[:,:,None]) + fuego*interior[:,:,None]
-              cuadros.append(Image.fromarray(np.uint8(np.clip(rgb,0,255))))
+              cuadros.append(Image.fromarray(np.uint8(np.clip(rgb, 0, 255))))
 
           paleta = cuadros[0].quantize(colors=240)
           cuadros = [c.quantize(palette=paleta, dither=Image.Dither.NONE) for c in cuadros]
@@ -156,18 +153,21 @@ jobs:
               duration=70, loop=0, optimize=True
           )
 
+          correo = "andre.anccocondori@gmail.com"
+          linkedin = "https://www.linkedin.com/in/andre-ancco-condori-811917394"
+
           for archivo, etiqueta, ancho, icono in [
-              ("correo", "andre.anccocondori@gmail.com", 414, "@"),
+              ("correo", correo, 414, "@"),
               ("gmail", "Abrir Gmail", 194, "M"),
               ("linkedin", "LinkedIn", 166, "in"),
           ]:
-              boton = roca(ancho,52)
+              boton = roca(ancho, 52)
               d = ImageDraw.Draw(boton)
               d.rounded_rectangle(
-                  (12,10,45,41), radius=3, fill="#302328", outline="#b37e68"
+                  (12,10,45,41), radius=3, fill="#290c12", outline="#be2828"
               )
-              d.text((28,25), icono, font=fuente(16,True), anchor="mm", fill="#f0c3a6")
-              grabar(boton, (55,25), etiqueta, fuente(19), "#f1e3d1")
+              d.text((28,25), icono, font=fuente(16,True), anchor="mm", fill="#ff4837")
+              grabar(boton, (55,25), etiqueta, fuente(19), "#ff5046")
               boton.save(out/(archivo+".png"))
 
           readme = Path("README.md")
@@ -176,8 +176,6 @@ jobs:
           if not marca:
               raise ValueError("Falta el título '## Sobre mí' en README.md")
 
-          linkedin = "https://www.linkedin.com/in/andre-ancco-condori-811917394"
-          correo = "andre.anccocondori@gmail.com"
           enlaces = [
               (f"mailto:{correo}", "correo", correo, "48%"),
               (f"https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={correo}",
@@ -204,6 +202,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md forja/
           if ! git diff --cached --quiet; then
-            git commit -m "Añade la cabecera volcánica y los botones de piedra"
+            git commit -m "Aplica la paleta de Fatalis a la cabecera y los contactos"
             git push origin HEAD:main
           fi
