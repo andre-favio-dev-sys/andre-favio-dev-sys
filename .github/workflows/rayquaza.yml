@@ -1,10 +1,9 @@
-name: Vuelo de Rayquaza
+name: Ruta de Rayquaza
 
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/rayquaza.yml"
+    paths: [".github/workflows/rayquaza.yml"]
   workflow_dispatch:
   schedule:
     - cron: "23 7 * * *"
@@ -17,196 +16,159 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  calendario:
+  dibujar:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Descargar el repositorio
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
 
-      - name: Obtener las contribuciones
+      - name: Leer las contribuciones
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
         run: |
-          gh api graphql \
-            -f login="$OWNER" \
-            -f query='
-              query($login: String!) {
-                user(login: $login) {
-                  contributionsCollection {
-                    contributionCalendar {
-                      weeks {
-                        contributionDays {
-                          date
-                          weekday
-                          contributionCount
-                          contributionLevel
-                        }
+          gh api graphql -f login="$OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks {
+                      contributionDays {
+                        date weekday contributionCount contributionLevel
                       }
                     }
                   }
                 }
-              }' > "$RUNNER_TEMP/calendario.json"
+              }
+            }' > "$RUNNER_TEMP/calendario.json"
 
-      - name: Generar el calendario con Rayquaza en pixel art
+      - name: Generar la animación
         shell: python
         run: |
-          import base64
           import json
           import os
-          from math import hypot, pi, sin
           from pathlib import Path
 
           archivo = Path(os.environ["RUNNER_TEMP"]) / "calendario.json"
-          datos = json.loads(archivo.read_text(encoding="utf-8"))
-          calendario = datos["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-          semanas = calendario["weeks"]
-
-          # Las seis piezas de Rayquaza están incluidas en el propio archivo.
-          textura = (
-              "iVBORw0KGgoAAAANSUhEUgAAAYAAAAAwCAMAAAAvpF1MAAAANlBMVEUAAAAXLTIpUkFavYtGf3BKg3PHSGaU3rT23gBzKTkAAADFpADe1e6DYjHmUnOcKVK9Yov///8FxbpqAAAAAXRSTlMAQObYZgAABFhJREFUeNrtmuuWqyAMhQ2gLbHVnvd/2ZMAKr3YEmgd20X+TOeSpe6PTUKcpvnjgD/Ob8DH559UqZd/MEfmBbLyS5+9OF9zmI8TUFq3T9XTSxg5gvx86MrWH+eXAQwEPougbfVhFYAyhm7hMAdLKFJ/zj9m5ENXhsDlF1vg0wRoga4CiOVflnG6hC7/GIUsH2zXFWkIwPmlFvgsAt4g2rXlO6mvb0IlLn/On7Q3M4B0BKxfV2ADSuy07nJLKYAxbg1lFQJM227XDWC8WHfqa7qppOXv/9qJb4iiMYEAfRBZoMAGTKDja2Y1NJziAJgsAEkLjSrACwAP5JcAYP2d+sYBCNGICVgoaCane5dTYASZnRCStq8bTL2+A5lV+dMAzGqbKXIAWGus7YpqQURgoiArxVkGoPavZQSvARwSAZgoRACOEQBB/kKAgr6UVePrZxFYgXehvCuTBV6ZwBkgBYC5iRwA9KHPAuARGFPUi9wioJAAiC8NIgLPTKCetiT+oe+0Twfg8ycCJP+sv5Eod0UgG8GD7TRZ/0N0ZYATNFICau3XzgDPAZhsALcbf58HgB55ISA0gdtpbIjJzCIArhP1TYTrieB0ktyCJ7BmAlREoF0FwMfYEgBTPivfx+oLAeSbYBHfLjspzJFsAB8u+XQ6gbgOrJoAuU6rp0O0R+onz3Oi/D4n/0ZJoQnsEuCPVJH8oqOYcbtQACDzoGuF1k2AzwG4MWa2/G/If4ggVUCII9ZffBSbwxkAmgwLrJgAExrVKwnlE+nS/EiKQCBnTB/p32Qdh32cMvJnAg+kZn+8Pi6r6yh5G5Cvf2wCACmDfPlD48MLX7767wjo+0FEmzYwKp34vWVuyCZwnYhQf1OmvwMA4vJ7XQYwdKTX6xJTDLCnCMrLRmuF8gcApH/uXZPMuPRD/BPqCc/uDPBVALzqVjraFBvmEYCy1wGIc8/pinF/7ll+5IOwUt+k/jLHkXSS5W9T3vM6BpdDwbk/I4+r6XHow+4hROrP+m+r3VtCtRMBjQ4GEej10X3du/rzWRY2+1+RD0TfLh3RROLYq30XgmmYk7X89xbtfDBeTme0/HcO4E7/5mujXSyg0BVljdwL7XgP8vr/hvzxaMgRYARMYM8W+C39m3j7p8MZnkl7/rhbAL78hoHm18sfE+BzAPbYK+0ZqD0XgEn/5gciLsCIR9qG+DSwVwv8nv6NLwLDMIyjLwP0XlLt1QJgAQAAfkf+YAHVDhaRIPA3TGCnR4HfUj6aQJMFxssF0Q52XI4D+9O/+cFow2x6sBdCMCBZwfqarJoaG+nPs2kH4IIjTUoRRzeVqOpspj9/GByC0fK3+I8KQQWwTQeE4SWNt8BlHByB8M6gxmf15+NvM70lG5wHxir8ZvrrRX9PwHmgEthQ/3ifb30vWgFsFTf6ew+Mo68BNbZogG77HDoOUB2o+m+kP96/fOefVf23nILe1QVbhalRo0aNGg/iP7Z2LasW2sZZAAAAAElFTkSuQmCC"
-          )
-          base64.b64decode(textura, validate=True)
-
+          usuario = json.loads(archivo.read_text())["data"]["user"]
+          semanas = usuario["contributionsCollection"]["contributionCalendar"]["weeks"]
           colores = {
-              "NONE": "#243443",
-              "FIRST_QUARTILE": "#195747",
-              "SECOND_QUARTILE": "#218663",
-              "THIRD_QUARTILE": "#41bf85",
-              "FOURTH_QUARTILE": "#9af5ac",
+              "NONE": "#202f3a",
+              "FIRST_QUARTILE": "#174d40",
+              "SECOND_QUARTILE": "#24795a",
+              "THIRD_QUARTILE": "#49ad79",
+              "FOURTH_QUARTILE": "#91df9d",
           }
           meses = "ene feb mar abr may jun jul ago sep oct nov dic".split()
-          ancho = 70 + len(semanas) * 15
+          ancho = 58 + 15 * len(semanas)
 
           svg = [
               f'<svg xmlns="http://www.w3.org/2000/svg" '
-              f'xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {ancho} 200">',
+              f'xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {ancho} 172">',
               '<title>Rayquaza recorre mi calendario de contribuciones</title>',
-              '<style>text{font-family:monospace;fill:#b9d6cb}'
-              '@media(prefers-reduced-motion:reduce){.vuelo{display:none}}</style>',
-              f'<rect width="{ancho}" height="200" rx="12" fill="#101c28"/>',
-              '<text x="20" y="26" font-size="16" font-weight="bold">'
+              '<style>text{font-family:monospace;fill:#adc5bd}'
+              '@media(prefers-reduced-motion:reduce){.movil{display:none}}</style>',
+              f'<rect width="{ancho}" height="172" rx="10" fill="#101b24"/>',
+              '<text x="16" y="22" font-size="14" font-weight="bold">'
               'Rayquaza · Ruta de contribuciones</text>',
           ]
 
-          destinos = [(-45, 80)]
+          destinos = []
           for columna, semana in enumerate(semanas):
               dias = semana["contributionDays"]
-              x = 43 + columna * 15
+              x = 39 + columna * 15
 
               for dia in dias:
                   fecha = dia["date"]
-                  cantidad = dia["contributionCount"]
-                  y = 56 + dia["weekday"] * 15
+                  y = 50 + dia["weekday"] * 15
                   color = colores[dia["contributionLevel"]]
-
                   if fecha.endswith("-01"):
                       mes = meses[int(fecha[5:7]) - 1]
-                      svg.append(f'<text x="{x}" y="46" font-size="10">{mes}</text>')
-
+                      svg.append(f'<text x="{x}" y="40" font-size="10">{mes}</text>')
                   svg.append(
                       f'<rect x="{x}" y="{y}" width="12" height="12" rx="2" fill="{color}">'
-                      f'<title>{fecha} · {cantidad} contribuciones</title></rect>'
+                      f'<title>{fecha} · {dia["contributionCount"]} contribuciones</title></rect>'
                   )
 
               pico = max(dias, key=lambda dia: dia["contributionCount"])
-              if pico["contributionCount"] > 0:
-                  destinos.append((x + 6, 62 + pico["weekday"] * 15))
+              if pico["contributionCount"]:
+                  destinos.append((x + 6, 56 + pico["weekday"] * 15))
 
-          destinos.append((ancho + 45, 80))
+          for fila, nombre in [(1, "Lu"), (3, "Mi"), (5, "Vi")]:
+              svg.append(f'<text x="12" y="{60 + fila * 15}" font-size="10">{nombre}</text>')
 
-          for fila, etiqueta in [(1, "Lu"), (3, "Mi"), (5, "Vi")]:
-              svg.append(
-                  f'<text x="15" y="{65 + fila * 15}" font-size="10">{etiqueta}</text>'
-              )
+          # Cada tramo sigue una fila o una columna del calendario.
+          fila_actual = destinos[0][1] if destinos else 101
+          puntos = [(-85, fila_actual)]
+          for x, fila_destino in destinos:
+              puntos.append((x, fila_actual))
+              if fila_destino != fila_actual:
+                  puntos.append((x, fila_destino))
+                  fila_actual = fila_destino
+          puntos.append((ancho + 85, fila_actual))
 
-          inicio = semanas[0]["contributionDays"][0]["date"]
-          fin = semanas[-1]["contributionDays"][-1]["date"]
-          svg.append(f'<text x="20" y="184" font-size="11">{inicio} — {fin}</text>')
-
-          # Suaviza los giros entre los días con mayor actividad.
-          puntos = [destinos[0]]
-          longitud = 0
-          for (x0, y0), (x1, y1) in zip(destinos, destinos[1:]):
-              pasos = max(4, round((x1 - x0) / 3))
-              for paso in range(1, pasos + 1):
-                  t = paso / pasos
-                  x = x0 + (x1 - x0) * t
-                  curva = t * t * (3 - 2 * t)
-                  onda = 8 * sin((x - x0) / 16) * sin(pi * t) ** 2
-                  y = y0 + (y1 - y0) * curva + onda
-                  longitud += hypot(x - puntos[-1][0], y - puntos[-1][1])
-                  puntos.append((x, y))
-
-          ruta = "M " + " L ".join(f"{x:.1f},{y:.1f}" for x, y in puntos)
-          svg.append(
-              f'<defs><path id="ruta" d="{ruta}"/>'
-              f'<image id="atlas" width="384" height="48" style="image-rendering:pixelated" '
-              f'xlink:href="data:image/png;base64,{textura}"/></defs>'
+          ruta = "M " + " L ".join(f"{x},{y}" for x, y in puntos)
+          longitud = sum(
+              abs(x1 - x0) + abs(y1 - y0)
+              for (x0, y0), (x1, y1) in zip(puntos, puntos[1:])
           )
 
-          velocidad = 68
-          duracion = longitud / velocidad
+          svg.append(f'<defs><path id="ruta" d="{ruta}"/></defs>')
+          velocidad = 65
 
-          # Columna del atlas, ancho, alto y punto de unión al cuerpo.
-          partes = {
-              "lomo":   (0, 28, 19, 14, 9),
-              "anillo": (1, 28, 19, 14, 9),
-              "aleta":  (2, 35, 35, 26, 17),
-              "cola":   (3, 33, 23, 28, 11),
-              "garra":  (4, 26, 22, 3, 3),
-              "cabeza": (5, 49, 44, 23, 23),
-          }
-
-          def dibujar(nombre, distancia, escala=1, giro=0, voltear=1):
-              columna, w, h, ax, ay = partes[nombre]
-              comienzo = -6 + distancia / velocidad
+          def pieza(dibujo, distancia):
               svg.append(
-                  '<g class="vuelo">'
-                  f'<g transform="rotate({giro}) scale({escala} {escala * voltear})">'
-                  f'<svg x="{-ax}" y="{-ay}" width="{w}" height="{h}" '
-                  f'viewBox="{columna * 64} 0 {w} {h}" overflow="hidden">'
-                  '<use xlink:href="#atlas"/></svg></g>'
-                  f'<animateMotion rotate="auto" calcMode="paced" dur="{duracion:.3f}s" '
-                  f'begin="{comienzo:.3f}s" repeatCount="indefinite">'
+                  f'<g class="movil">{dibujo}'
+                  f'<animateMotion rotate="auto" calcMode="paced" '
+                  f'dur="{longitud / velocidad:.3f}s" '
+                  f'begin="{distancia / velocidad - 5:.3f}s" repeatCount="indefinite">'
                   '<mpath xlink:href="#ruta"/></animateMotion></g>'
               )
 
-          # Cada pieza gira al llegar al mismo punto que recorrió la cabeza.
-          dibujar("cola", 139, 0.83)
-          for segmento in (11, 7):
-              dibujar("aleta", segmento * 9, 0.78)
-          dibujar("garra", 32, 0.82, -12, -1)
+          # Cola fina, lomo verde y tres marcas doradas.
+          pieza('<path d="M5 -2 -9 -4 -5 0 -10 3 5 2Z" fill="#69ca91"/>', 59)
 
-          for segmento in range(15, 0, -1):
-              escala = min(0.95, 0.39 + (16 - segmento) * 0.067)
-              placa = "anillo" if segmento in (3, 6, 9, 12) else "lomo"
-              dibujar(placa, segmento * 9, escala)
+          for i in range(8, 0, -1):
+              grosor = min(4.5, 2 + (8 - i) * 0.55)
+              placa = (
+                  f'<rect x="-5" y="{-grosor}" width="11" height="{2 * grosor}" '
+                  'rx="2.5" fill="#49b880"/>'
+              )
+              if i in (2, 4, 7):
+                  placa += (
+                      f'<path d="M0 {-grosor + 0.5} l-2 2 v2 l2 1" '
+                      'fill="none" stroke="#f5d766" stroke-width="1.6"/>'
+                  )
+              pieza(placa, i * 7)
 
-          dibujar("garra", 30, 1, 12)
-          dibujar("cabeza", 0, 1.04, -20)
+          # Las crestas, el ojo dorado y la boca roja distinguen la cabeza.
+          cabeza = (
+              '<path d="M-1 -3 -12 -11 -8 -10 2 -6 8 -5 14 -2 '
+              '14 2 9 5 1 5 -6 2 -10 5 -7 0Z" '
+              'fill="#51c78a" stroke="#173e35" stroke-width="1"/>'
+              '<path d="M-4 -3 -10 -8 -7 -8 0 -4Z" fill="#9ae5ac"/>'
+              '<path d="M4 -3 9 -2 6 0Z" fill="#ffe16a"/>'
+              '<path d="M5 2 14 0 12 4 8 5Z" fill="#ad405c"/>'
+              '<path d="M10 1 12 1 11 3Z" fill="#fff4d6"/>'
+          )
+          pieza(cabeza, 0)
           svg.append("</svg>")
 
           Path("rayquaza.svg").write_text("\n".join(svg) + "\n", encoding="utf-8")
 
           readme = Path("README.md")
-          contenido = readme.read_text(encoding="utf-8")
-          if "./rayquaza.svg" not in contenido:
-              imagen = (
-                  '<p align="center"><img src="./rayquaza.svg" width="100%" '
-                  'alt="Rayquaza serpentea sobre mi calendario de contribuciones"></p>'
-              )
-              readme.write_text(contenido.rstrip() + "\n\n" + imagen + "\n", encoding="utf-8")
+          texto = readme.read_text(encoding="utf-8")
+          if "./rayquaza.svg" not in texto:
+              imagen = '<img src="./rayquaza.svg" width="100%" alt="Rayquaza recorre mis contribuciones">'
+              readme.write_text(texto.rstrip() + "\n\n" + imagen + "\n", encoding="utf-8")
 
-      - name: Publicar en el perfil
+      - name: Publicar el calendario
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md rayquaza.svg
+          git add rayquaza.svg README.md
           if ! git diff --cached --quiet; then
-            git commit -m "Actualiza el calendario de Rayquaza en pixel art"
+            git commit -m "Actualiza la ruta de Rayquaza"
             git push origin HEAD:main
           fi
