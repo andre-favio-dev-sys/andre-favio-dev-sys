@@ -1,31 +1,10 @@
+<p align="center"><img src="./fatalis.gif" width="100%" alt="Fatalis entre llamas"></p>
+<p align="center"><a href="https://www.linkedin.com/in/andre-ancco-condori-811917394"><img src="./forja/nombre.gif" width="100%" alt="Andre Favio Ancco Condori · Desarrollo web full stack"></a></p>
 <p align="center">
-  <img src="./fatalis.gif" width="100%" alt="Fatalis entre llamas">
-  <a href="https://www.linkedin.com/in/andre-ancco-condori-811917394">
-    <img src="./placa.svg" width="100%" alt="Andre Favio Ancco Condori">
-  </a>
-  <br>
-  <strong>Desarrollo web full stack</strong> · Tecsup Arequipa
+<a href="mailto:andre.anccocondori@gmail.com"><img src="./forja/correo.png" width="48%" alt="andre.anccocondori@gmail.com"></a>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=andre.anccocondori@gmail.com"><img src="./forja/gmail.png" width="23%" alt="Escríbeme en Gmail"></a>
+<a href="https://www.linkedin.com/in/andre-ancco-condori-811917394"><img src="./forja/linkedin.png" width="20%" alt="Ver mi LinkedIn"></a>
 </p>
-
-<table align="center">
-<tr>
-  <td align="center">
-    <a href="mailto:andre.anccocondori@gmail.com">
-      <img src="https://img.shields.io/badge/Correo-andre.anccocondori%40gmail.com-812e37?style=flat-square&amp;labelColor=282326" alt="Correo: andre.anccocondori@gmail.com">
-    </a>
-  </td>
-  <td align="center">
-    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=andre.anccocondori%40gmail.com">
-      <img src="https://img.shields.io/badge/Abrir_Gmail-763941?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Escríbeme en Gmail">
-    </a>
-  </td>
-  <td align="center">
-    <a href="https://www.linkedin.com/in/andre-ancco-condori-811917394">
-      <img src="https://img.shields.io/badge/LinkedIn-485664?style=flat-square" alt="Ver mi LinkedIn">
-    </a>
-  </td>
-</tr>
-</table>
 
 ## Sobre mí
 
