@@ -1,22 +1,24 @@
-<p align="center"><img src="./fatalis.gif" width="100%" alt="Fatalis entre llamas, con las alas desplegadas"></p>
+<p align="center">
+  <img src="./fatalis.gif" width="100%" alt="Fatalis entre llamas, con las alas desplegadas">
+  <a href="https://www.linkedin.com/in/andre-ancco-condori-811917394">
+    <img width="100%" alt="Andre Favio Ancco Condori" src="https://capsule-render.vercel.app/api?type=rect&amp;height=100&amp;color=0:15171B,72:212125,100:481D23&amp;text=Andre%20Favio%20Ancco%20Condori&amp;fontColor=FF595E&amp;fontSize=46">
+  </a>
+  <br>
+  <strong>Desarrollo web full stack</strong> · Tecsup Arequipa
+</p>
 
+<p align="center">
+  <a href="mailto:andre.anccocondori@gmail.com">andre.anccocondori@gmail.com</a>
+  &nbsp;·&nbsp;
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=andre.anccocondori%40gmail.com">Escríbeme en Gmail</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/andre-ancco-condori-811917394">LinkedIn</a>
+</p>
 
-<h1 align="center"><a href="https://www.linkedin.com/in/andre-ancco-condori-811917394">Andre Favio Ancco Condori</a></h1>
-<p align="center">Desarrollo web full stack · Tecsup Arequipa · <a href="https://www.linkedin.com/in/andre-ancco-condori-811917394">LinkedIn</a></p>
+## Sobre mí
 
-<h2 align="center">Tecnologías y herramientas</h2>
-<p align="center"><img src="./estandartes.svg" width="100%" alt="Estandartes de Fatalis, Nergigante, Valstrax y Magnamalo colgados de una muralla"></p>
-<table align="center">
-<tr>
-<td align="center" width="33%"><strong>Lenguajes</strong><br><br><img src="https://skillicons.dev/icons?i=cs" width="35" height="35" alt="C#" title="C#"> <img src="https://skillicons.dev/icons?i=py" width="35" height="35" alt="Python" title="Python"> <img src="https://skillicons.dev/icons?i=js" width="35" height="35" alt="JavaScript" title="JavaScript"> <img src="https://skillicons.dev/icons?i=dart" width="35" height="35" alt="Dart" title="Dart"><br><sub>C# · Python · JavaScript · Dart</sub></td>
-<td align="center" width="33%"><strong>Web y móvil</strong><br><br><img src="https://skillicons.dev/icons?i=html" width="35" height="35" alt="HTML" title="HTML"> <img src="https://skillicons.dev/icons?i=css" width="35" height="35" alt="CSS" title="CSS"> <img src="https://skillicons.dev/icons?i=react" width="35" height="35" alt="React" title="React"> <img src="https://skillicons.dev/icons?i=flutter" width="35" height="35" alt="Flutter" title="Flutter"><br><sub>HTML · CSS · React · Flutter</sub></td>
-<td align="center" width="33%"><strong>Backend</strong><br><br><img src="https://skillicons.dev/icons?i=nodejs" width="35" height="35" alt="Node.js" title="Node.js"> <img src="https://skillicons.dev/icons?i=dotnet" width="35" height="35" alt="ASP.NET Core" title="ASP.NET Core"><br><sub>Node.js · ASP.NET Core</sub><br><sub>Entity Framework Core · LINQ</sub></td>
-</tr>
-<tr>
-<td align="center" width="33%"><strong>Datos</strong><br><br><img src="https://skillicons.dev/icons?i=postgres" width="35" height="35" alt="PostgreSQL" title="PostgreSQL"> <img src="https://skillicons.dev/icons?i=mongodb" width="35" height="35" alt="MongoDB" title="MongoDB"> <img src="https://skillicons.dev/icons?i=sklearn" width="35" height="35" alt="scikit-learn" title="scikit-learn"><br><sub>PostgreSQL · MongoDB · scikit-learn</sub><br><sub>Streamlit · Kaggle</sub></td>
-<td align="center" width="33%"><strong>Herramientas</strong><br><br><img src="https://skillicons.dev/icons?i=git" width="35" height="35" alt="Git" title="Git"> <img src="https://skillicons.dev/icons?i=github" width="35" height="35" alt="GitHub" title="GitHub"> <img src="https://skillicons.dev/icons?i=rider" width="35" height="35" alt="Rider" title="Rider"> <img src="https://skillicons.dev/icons?i=vscode" width="35" height="35" alt="VS Code" title="VS Code"><br><sub>Git · GitHub · Rider · VS Code</sub><br><sub>DBeaver</sub></td>
-<td align="center" width="33%"><strong>Sistemas empresariales</strong><br><br><sub>SAP FI · ABAP</sub></td>
-</tr>
-</table>
+Estudio Diseño y Desarrollo de Software en Tecsup Arequipa. Me gusta trabajar tanto en lo que el usuario ve en pantalla como en lo que pasa detrás. Suelo usar React para las interfaces y ASP.NET Core para conectar las aplicaciones con sus datos.
 
-<p align="center"><img src="./rayquaza.svg" width="100%" alt="Rayquaza vuela sobre mi calendario de contribuciones"></p>
+En **PharmaSafe** lideré el desarrollo de una aplicación móvil para la gestión de medicamentos. Ahora busco prácticas donde pueda seguir desarrollando aplicaciones y ganar experiencia probándolas.
+
+Fuera del código, me gustan Monster Hunter y Pokémon. De ahí vienen el Fatalis de la portada y el Rayquaza que recorre mis contribuciones.
